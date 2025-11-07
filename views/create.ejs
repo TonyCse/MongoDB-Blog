@@ -1,0 +1,35 @@
+<%- include('layouts/header') %>
+<%- include('layouts/navbar') %>
+<%- include('layouts/flash') %>
+
+<header class="masthead" style="background-image: url('/assets/img/post-bg.jpg')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="page-heading"><h1>Nouveau post</h1></div>
+  </div>
+</header>
+
+<div class="container px-4 px-lg-5 my-4">
+  <form id="createForm" action="/posts/store" method="POST" enctype="multipart/form-data">
+    <div class="form-floating mb-3">
+      <input class="form-control" id="title" name="title" type="text" placeholder="Titre"
+             value="<%= old.title || '' %>" required>
+      <label for="title">Titre</label>
+    </div>
+
+    <div class="form-floating mb-3">
+      <textarea class="form-control" id="body" name="body" style="height: 12rem"
+                placeholder="Description" required><%= old.body || '' %></textarea>
+      <label for="body">Description</label>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="image">Image</label>
+      <input class="form-control" id="image" name="image" type="file" accept="image/*">
+    </div>
+
+    <button class="btn btn-primary">Créer</button>
+  </form>
+</div>
+
+<%- include('layouts/footer') %>
+<%- include('layouts/scripts') %>

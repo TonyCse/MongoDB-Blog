@@ -1,0 +1,32 @@
+<%- include('layouts/header', { title: 'Login' }) %>
+<%- include('layouts/navbar') %>
+<%- include('layouts/flash') %>
+
+<header class="masthead" style="background-image: url('/assets/img/about-bg.jpg')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="page-heading"><h1>Login</h1></div>
+  </div>
+</header>
+
+<div class="container px-4 px-lg-5 my-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <form action="/users/login" method="POST" id="loginForm">
+        <div class="form-floating mb-3">
+          <input class="form-control" id="email" name="email" type="email"
+                 value="<%= old.email || '' %>" required>
+          <label for="email">Email</label>
+        </div>
+        <div class="form-floating mb-3">
+          <input class="form-control" id="password" name="password" type="password" required>
+          <label for="password">Mot de passe</label>
+        </div>
+        <button class="btn btn-primary">Login</button>
+        <a class="btn btn-link" href="/auth/register">Créer un compte</a>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('layouts/footer') %>
+<%- include('layouts/scripts') %>

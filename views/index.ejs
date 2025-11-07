@@ -1,0 +1,28 @@
+<%- include('layouts/header') %>
+<%- include('layouts/navbar') %>
+
+<header class="masthead" style="background-image: url('/assets/img/home-bg.jpg')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="site-heading"><h1>Tous les articles</h1></div>
+  </div>
+</header>
+
+<div class="container px-4 px-lg-5">
+  <% if (!blogposts.length) { %>
+    <p>Aucun article.</p>
+  <% } %>
+  <% blogposts.forEach(p => { %>
+    <div class="post-preview">
+      <a href="/post/<%= p._id %>"><h2 class="post-title"><%= p.title %></h2></a>
+      <h3 class="post-subtitle"><%= (p.body||'').slice(0,160) %>...</h3>
+      <p class="post-meta">
+        <% if (p.username) { %>Posted by <%= p.username %> — <% } %>
+        <%= p.datePosted.toDateString() %>
+      </p>
+    </div>
+    <hr class="my-4"/>
+  <% }) %>
+</div>
+
+<%- include('layouts/footer') %>
+<%- include('layouts/scripts') %>

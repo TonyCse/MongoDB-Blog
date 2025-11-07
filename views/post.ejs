@@ -1,0 +1,26 @@
+<%- include('layouts/header') %>
+<%- include('layouts/navbar') %>
+
+<header class="masthead" style="background-image: url('<%= blogpost.image || "/assets/img/post-bg.jpg" %>')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="post-heading">
+      <h1><%= blogpost.title %></h1>
+      <h2 class="subheading"><%= (blogpost.body || '').slice(0,120) %>...</h2>
+      <span class="meta">
+        <% if (blogpost.username) { %>Posted by <%= blogpost.username %> — <% } %>
+        <%= blogpost.datePosted.toDateString() %>
+      </span>
+      
+    </div>
+  </div>
+</header>
+
+<article class="mb-5">
+  <div class="container px-4 px-lg-5">
+    <div><%= blogpost.body %></div>
+    <a class="btn btn-outline-primary mt-4" href="/">← Retour</a>
+  </div>
+</article>
+
+<%- include('layouts/footer') %>
+<%- include('layouts/scripts') %>

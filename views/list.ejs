@@ -1,0 +1,37 @@
+<%- include('layouts/header', { title: 'Tous les articles' }) %>
+<%- include('layouts/navbar') %>
+<%- include('layouts/flash') %>
+
+<header class="masthead" style="background-image: url('/assets/img/home-bg.jpg')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="site-heading">
+      <h1>Tous les articles</h1>
+      <span class="subheading">Les derniers posts publiés</span>
+    </div>
+  </div>
+</header>
+
+<div class="container px-4 px-lg-5 my-4">
+  <% if (!blogposts || !blogposts.length) { %>
+    <p>Aucun article pour le moment.</p>
+  <% } else { %>
+    <% blogposts.forEach(p => { %>
+      <% const author = (p.user && p.user.username) || p.username || 'anonyme'; %>
+
+      <div class="post-preview">
+        <a href="/post/<%= p._id %>">
+          <h2 class="post-title"><%= p.title %></h2>
+        </a>
+        <h3 class="post-subtitle"><%= (p.body || '').slice(0, 160) %>...</h3>
+        <p class="post-meta">
+          Posted by <strong><%= author %></strong>
+          — <%= p.datePosted ? new Date(p.datePosted).toDateString() : '' %>
+        </p>
+      </div>
+      <hr class="my-4"/>
+    <% }) %>
+  <% } %>
+</div>
+
+<%- include('layouts/footer') %>
+<%- include('layouts/scripts') %>

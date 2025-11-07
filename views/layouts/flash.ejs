@@ -1,0 +1,28 @@
+<% if (flash && flash.success && flash.success.length) { %>
+  <div class="alert alert-success alert-dismissible fade show text-center" role="alert">
+    <%= flash.success[0] %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+<% if (flash && flash.error && flash.error.length) { %>
+  <div class="alert alert-danger alert-dismissible fade show text-center" role="alert">
+    <%= flash.error[0] %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+<% if (flash && flash.info && flash.info.length) { %>
+  <div class="alert alert-info alert-dismissible fade show text-center" role="alert">
+    <%= flash.info[0] %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(a => {
+      if (a.classList.contains('show')) a.classList.remove('show');
+    });
+  }, 4000);
+</script>

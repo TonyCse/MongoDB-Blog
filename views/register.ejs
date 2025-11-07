@@ -1,0 +1,37 @@
+<%- include('layouts/header', { title: 'Register' }) %>
+<%- include('layouts/navbar') %>
+
+<header class="masthead" style="background-image: url('/assets/img/home-bg.jpg')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="page-heading"><h1>Créer un compte</h1></div>
+  </div>
+</header>
+
+<div class="container px-4 px-lg-5 my-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <% if (flash && flash.error) { %>
+        <div class="alert alert-danger"><%= flash.error[0] %></div>
+      <% } %>
+      <form action="/users/register" method="POST">
+        <div class="form-floating mb-3">
+          <input class="form-control" id="username" name="username" required>
+          <label for="username">Nom d’utilisateur</label>
+        </div>
+        <div class="form-floating mb-3">
+          <input class="form-control" id="email" name="email" type="email" required>
+          <label for="email">Email</label>
+        </div>
+        <div class="form-floating mb-3">
+          <input class="form-control" id="password" name="password" type="password" minlength="6" required>
+          <label for="password">Mot de passe</label>
+        </div>
+        <button class="btn btn-primary">Créer</button>
+        <a class="btn btn-link" href="/auth/login">J’ai déjà un compte</a>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('layouts/footer') %>
+<%- include('layouts/scripts') %>
